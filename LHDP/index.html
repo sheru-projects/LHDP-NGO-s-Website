@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LHDP | Empowering Communities Worldwide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        .hero-section {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .navbar {
+            transition: all 0.3s ease;
+        }
+        .navbar-scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .btn-primary {
+            background-color: #2A9D8F;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #238579;
+            transform: translateY(-2px);
+        }
+        .card {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .card:hover .card-overlay {
+            opacity: 1;
+        }
+        .card-overlay {
+            opacity: 0;
+            transition: all 0.3s ease;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+        }
+        .image-container {
+            overflow: hidden;
+        }
+        .image-container img {
+            transition: transform 0.5s ease;
+        }
+        .card:hover .image-container img {
+            transform: scale(1.1);
+        }
+        .counter {
+            display: inline-block;
+        }
+        .impact-card {
+            transition: all 0.3s ease;
+        }
+        .impact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .impact-image {
+            transition: all 0.5s ease;
+        }
+        .impact-card:hover .impact-image {
+            transform: scale(1.05);
+        }
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .slider-item {
+            flex: 0 0 100%;
+            padding: 0 1rem;
+        }
+        @media (min-width: 1024px) {
+            .slider-item {
+                flex: 0 0 50%;
+            }
+        }
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .slider-nav:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+        .slider-nav.prev {
+            left: 1rem;
+        }
+        .slider-nav.next {
+            right: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar" class="navbar fixed w-full z-50 px-4 py-3 sm:px-6 lg:px-8 bg-white bg-opacity-95">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center">
+                <span class="text-2xl font-bold text-teal-700">LH<span class="text-amber-500">DP</span></span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-700 hover:text-teal-600 font-medium">Home</a>
+                <a href="#mission" class="text-gray-700 hover:text-teal-600 font-medium">Our Mission</a>
+                <a href="#about" class="text-gray-700 hover:text-teal-600 font-medium">About Us</a>
+                <a href="#impact" class="text-gray-700 hover:text-teal-600 font-medium">Impact</a>
+                <a href="#work" class="text-gray-700 hover:text-teal-600 font-medium">Work</a>
+                <a href="#contributions" class="text-gray-700 hover:text-teal-600 font-medium">Contributions</a>
+                <a href="#contact" class="text-gray-700 hover:text-teal-600 font-medium">Contact Us</a>
+            </div>
+            <div class="flex items-center">
+                <button class="btn-primary text-white px-6 py-2 rounded-full font-medium">Donate Now</button>
+                <button class="md:hidden ml-4 text-gray-700" id="mobile-menu-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden bg-white w-full absolute left-0 mt-3 py-2 shadow-lg" id="mobile-menu">
+            <a href="#home" class="block px-4 py-2 text-gray-700 hover:bg-teal-50">Home</a>
+            <a href="#mission" class="block px-4 py-2 text-gray-700 hover:bg-teal-50">Our Mission</a>
+            <a href="#about" class="block px-4 py-2 text-gray-700 hover:bg-teal-50">About Us</a>
+            <a href="#impact" class="block px-4 py-2 text-gray-700 hover:bg-teal-50">Impact</a>
+            <a href="#work" class="block px-4 py-2 text-gray-700 hover:bg-teal-50">Work</a>
+            <a href="#contributions" class="block px-4 py-2 text-gray-700 hover:bg-teal-50">Contributions</a>
+            <a href="#contact" class="block px-4 py-2 text-gray-700 hover:bg-teal-50">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section min-h-screen flex items-center justify-center text-white">
+        <div class="container mx-auto px-4 py-32 text-center relative z-10">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">Laar Humanitarian and Development Programme</h1>
+            <h1 class="text-2xl md:text-2xl mb-4 leading-tight">Empowering Communities, Transforming Lives</h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto">Together, we can build a world where everyone has the opportunity to thrive and reach their full potential.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="btn-primary text-white px-8 py-3 rounded-full font-medium text-lg">Make a Donation</button>
+                <button class="bg-white text-teal-700 px-8 py-3 rounded-full font-medium text-lg hover:bg-gray-100 transition-all">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Cards Section -->
+    <section id="mission" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Our Mission</h2>
+            <p class="text-gray-600 text-center max-w-3xl mx-auto mb-16">We're dedicated to creating sustainable solutions that empower communities and foster lasting change.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="card bg-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="relative h-64 image-container">
+                        <img src="https://scontent.fhdd3-1.fna.fbcdn.net/v/t39.30808-6/518318862_1173676608110323_2362432599630489549_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGTt2Taxz8Pn4XvaQdCY8yqrNW7LcXDU86s1bstxcNTzvgxE7s4dT-1yxH2t8Eg5WbFQaFXDQNTBxu0MpOz12HM&_nc_ohc=6Zchx26EPsEQ7kNvwFrcOs7&_nc_oc=Adnt8UvBE4Uv1P7JOC7OrfaoJs_qTosR6MJ8fDTvXzJfOfO4RavlgmH1lDiTmn2eljM&_nc_zt=23&_nc_ht=scontent.fhdd3-1.fna&_nc_gid=OaTFtaL_p2Qe1RnUMtEuDA&oh=00_AfT-X0J9qJnC392-4bhejDezpfDF6YEyqd-GfkUTFEQREw&oe=6886A4B0" alt="Education For All" class="w-full h-full object-cover">
+                        <div class="card-overlay absolute inset-0 flex items-end">
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-white">Education For All</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Education For All</h3>
+                        <p class="text-gray-600">Providing quality education and learning resources to underserved communities, empowering the next generation.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card bg-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="relative h-64 image-container">
+                        <img src="https://scontent.fhdd3-1.fna.fbcdn.net/v/t39.30808-6/516193469_1172094018268582_8130392146176644849_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeF08SuIxC86-n44Nr08MMrCuYHPIuALCJq5gc8i4AsImvV7W7M_oiT10yI79-DX2Qo6iXjwUeTQPM66qZ6U3MtS&_nc_ohc=Wj-dFlqLHgsQ7kNvwGiYsMI&_nc_oc=Admwa8fl-FpmZz7yM-oxR5-qUVPjl4gMEvOIKG2pwhq1HpI3QGDQYi8p9f__KwCOCwk&_nc_zt=23&_nc_ht=scontent.fhdd3-1.fna&_nc_gid=AscPoBjSMo58uJTVhRV9dQ&oh=00_AfRkBU392bgyr5rjMMUiyEXU-78rLhKmdeSUbdbrV_jN-g&oe=6886BD9C" alt="Clean Water Access" class="w-full h-full object-cover">
+                        <div class="card-overlay absolute inset-0 flex items-end">
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-white">Clean Water Access</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Clean Water Access</h3>
+                        <p class="text-gray-600">Building sustainable water systems to provide clean, safe drinking water to communities in need around the world.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card bg-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="relative h-64 image-container">
+                        <img src="https://scontent.fhdd3-1.fna.fbcdn.net/v/t39.30808-6/518005070_1169084278569556_7127043908401601762_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEcTdseFz6CJgK7PEAf15rEwgHt9RDXsqTCAe31ENeypPN_Uj9hwLoHszzS-GLF7gLnwBs8GL02pXJYeRQpaWFF&_nc_ohc=7dj_lyGCJSsQ7kNvwEya-IB&_nc_oc=AdnCqcdcBnuv-tB0xd_6skArSBzDePY3P83SOB81LML_3X_E1Amaq5RV9ND3Rl1nLYM&_nc_zt=23&_nc_ht=scontent.fhdd3-1.fna&_nc_gid=HvOWkH5EB4b1yWmWWK-LlQ&oh=00_AfSxTKIU5TWWbJNAtT89kh_pHyH_ICD65UKEixxZruuYqg&oe=6886A691" alt="Community Development" class="w-full h-full object-cover">
+                        <div class="card-overlay absolute inset-0 flex items-end">
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-white">Community Development</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Community Development</h3>
+                        <p class="text-gray-600">Supporting local initiatives that strengthen communities through healthcare, infrastructure, and economic opportunities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://scontent.fhdd3-1.fna.fbcdn.net/v/t39.30808-6/481057093_1060796696064982_3640590521794796574_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeECLMItBKcr_BC-Lu2HzR0hwmreeGLaSZHCat54YtpJkR8WprJk5In1D6tZtqY8b2X2hJLG0njddtLP5dxoridI&_nc_ohc=MwAvoaLs6pkQ7kNvwFGdmTU&_nc_oc=AdmMje1s7AeU5kio_liVU9z000PqJROtdlucSoR-1ZD-1PciATKmy26zFB1RWx4u25Q&_nc_zt=23&_nc_ht=scontent.fhdd3-1.fna&_nc_gid=tqLFG1aQnhzKvS1v2Xp14Q&oh=00_AfTdLfHfWNpMljT19vekJVK4Qnebo57DQfbnMKUTwpYDWQ&oe=6886CFF0" alt="Team working together" class="rounded-xl shadow-lg w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">About LHDP</h2>
+                    <p class="text-gray-600 mb-6 text-lg">Laar Humanitarian and Development Programme (LHDP) is a non-governmental, not for profit humanitarian and development organization. It is a legal entity; established on April 2006 and registered under Society Act (1860) on July 1, 2006. <br><br>  The initial team of LHDP, being the civilian of Pakistan observed the situation of frequent disasters and non-participatory role of civil society and government in local development. They felt an importance of societal role in building a resilient socio-economic environment in disaster prone and marginalized areas of Sindh. <br><br> This team took initiative from grassroots level with a limited team and self-help approach from the End District of Pakistan, called Badin. Through the continuous efforts and exposure , LHDP became a large scale organization in year 2010 with its geographical coverage in eight districts of Sindh Province.</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8" id="stats-container">
+                        <div class="text-center p-4 bg-teal-50 rounded-lg">
+                            <h3 class="text-3xl font-bold text-teal-700"><span class="counter" data-target="20" data-suffix="+">0</span></h3>
+                            <p class="text-gray-600">Countries</p>
+                        </div>
+                        <div class="text-center p-4 bg-amber-50 rounded-lg">
+                            <h3 class="text-3xl font-bold text-amber-600"><span class="counter" data-target="100" data-suffix="+">0</span></h3>
+                            <p class="text-gray-600">Projects</p>
+                        </div>
+                        <div class="text-center p-4 bg-rose-50 rounded-lg">
+                            <h3 class="text-3xl font-bold text-rose-600"><span class="counter" data-target="500" data-suffix="+">0</span></h3>
+                            <p class="text-gray-600">Volunteers</p>
+                        </div>
+                        <div class="text-center p-4 bg-blue-50 rounded-lg">
+                            <h3 class="text-3xl font-bold text-blue-600"><span class="counter" data-target="50000" data-suffix="+">0</span></h3>
+                            <p class="text-gray-600">Lives Impacted</p>
+                        </div>
+                    </div>
+                    <button class="btn-primary text-white px-8 py-3 rounded-full font-medium text-lg">Join Our Mission</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Story Section -->
+    <section  id="impact" class="py-20 bg-teal-700 text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">Our Impact</h2>
+            <p class="text-center max-w-3xl mx-auto mb-16 text-teal-50">Real stories from the communities we serve, showcasing how your support transforms lives around the world.</p>
+            
+            <div class="slider-container max-w-6xl mx-auto relative">
+                <div class="slider flex">
+                    <!-- Impact Story 1 -->
+                    <div class="slider-item">
+                        <div class="bg-white text-gray-800 rounded-xl overflow-hidden shadow-xl impact-card">
+                            <div class="flex flex-col md:flex-row">
+                                
+                                <div class="p-6">
+                                    <img src="https://scontent.fhdd3-1.fna.fbcdn.net/v/t39.30808-6/486434790_1086563626821622_8845144999665378516_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHadUc31PAKx0XXzRFkzmlISRzWd3BoSb9JHNZ3cGhJv-iaWrxrxUe7xsVfhTBBk6wNgqHmoqrFep8sobOwm1Xi&_nc_ohc=H6unmws5L_IQ7kNvwFQmg4M&_nc_oc=AdmhB6mhGHsliNY6VWxVCCk9R9ChiudnDCWDDjGlVQOiu4W2aKTNEyiKl9_YRjl3k_U&_nc_zt=23&_nc_ht=scontent.fhdd3-1.fna&_nc_gid=TziZTsJF42lseuOC-tp3Ow&oh=00_AfR4KFy5yvYxk1CB7E6iOs2H93SInjbY-8jst1BoV5dejQ&oe=6886B633" alt="">
+                                    <h3 class="text-2xl font-bold mb-3">💡 1. Education for All</h3>
+                                    <p class="text-gray-600 mb-3">"We’ve empowered thousands of children with access to quality education, school supplies, and learning environments that inspire lifelong growth."</p>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Impact Story 2 -->
+                    <div class="slider-item">
+                        <div class="bg-white text-gray-800 rounded-xl overflow-hidden shadow-xl impact-card">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="p-6">
+                                    <img style="height: 285px; width: 400px;" src="https://scontent.fhdd3-1.fna.fbcdn.net/v/t39.30808-6/517395313_1168986235246027_7816263475944731438_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGDsThDeGOXb_57E_TOf62I5mCB3HK60GfmYIHccrrQZ3DddGctCXfM5IXm3hDiz4TtTCZleJvRIqkFITbbU5JA&_nc_ohc=mD_JESPwbn0Q7kNvwFRvUOa&_nc_oc=AdmzLSjo3MImV5IVnOJ0Kaw8aDHb-OykYcdkYYCz2eStZsvREr8YZV6P6xdQ2RIR9sk&_nc_zt=23&_nc_ht=scontent.fhdd3-1.fna&_nc_gid=Kikj3M5LGYtPG00YC32dBA&oh=00_AfSkw6gTLJ9VytaPuYqZIwqxHdjTp2U-KYQq9rga2XJ5uQ&oe=6886D0B4">
+                                    <h3 class="text-2xl font-bold mb-3">💧 2. Clean Water Access</h3>
+                                    <p class="text-gray-600 mb-3">"Our clean water initiatives have transformed lives by reducing waterborne diseases and giving families safe water closer to home."</p>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Impact Story 3 -->
+                    <div class="slider-item">
+                        <div class="bg-white text-gray-800 rounded-xl overflow-hidden shadow-xl impact-card">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="p-6">
+                                    <img style="height: 285px; width: 400px;" src="https://scontent.fhdd3-1.fna.fbcdn.net/v/t39.30808-6/515311303_1168932031918114_8371219033551342210_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeG6WHjDmqkbboD09Qrpes07C2HqAJq6qC0LYeoAmrqoLX6wbgVTkTuIHoXxp4oLlpKGAWmOQp0EV9b9KPiwSawF&_nc_ohc=MZyVum_bb9IQ7kNvwEsEb4k&_nc_oc=AdnSyiE2Oml3Ii0ENhI-YjBmataxxYnvH4g6LKADkW9EN451_QgNJFxSLFUK0kCiwOY&_nc_zt=23&_nc_ht=scontent.fhdd3-1.fna&_nc_gid=z3KgW-EARXKLA4bl15no-A&oh=00_AfTUy8f8WwhNe4S7QB9e3tQCAiZfeeno6Rkt39XfLerYuA&oe=68869EA5">
+                                    <h3 class="text-2xl font-bold mb-3">🧕 3. Women Empowerment</h3>
+                                    <p class="text-gray-600 mb-3">"Through skills training, entrepreneurship programs, and support networks, we help women build confidence, independence, and brighter futures."</p>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Impact Story 4 -->
+                    <div class="slider-item">
+                        <div class="bg-white text-gray-800 rounded-xl overflow-hidden shadow-xl impact-card">
+                            <div class="p-6">
+                                    <img style="height: 285px; width: 400px;" src="https://scontent.fhdd3-1.fna.fbcdn.net/v/t39.30808-6/486008793_1085204640290854_5763829324524658043_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeG_Lq4-mgDOyS0jMW2HVBqzOM87IEdS8oc4zzsgR1LyhxPmfDKUviawWwkPV_LZ2ha8w2xs6hAMgZz9g0G8ELLp&_nc_ohc=fkpr-W5_QvIQ7kNvwFayu1R&_nc_oc=Adk4j86yiL8EqQXie8XGdQQ-noD0Zc04GpaXz9iUMpeH8RsnGdF4rph3pWlpYhTtpPU&_nc_zt=23&_nc_ht=scontent.fhdd3-1.fna&_nc_gid=8KuVLiGKem05r-72bLu59g&oh=00_AfQ53ofLKXhEXwREaJFcOCUilnN88fp0X4eSW_lmbliEag&oe=6886B42C">
+                                    <h3 class="text-2xl font-bold mb-3">🏥 4. Healthcare & Wellness</h3>
+                                    <p class="text-gray-600 mb-3">"From mobile clinics to medical camps, we bring essential healthcare services to underserved communities with compassion and care."</p>
+                                </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Impact Story 5 -->
+                     <div class="slider-item">
+                        <div class="bg-white text-gray-800 rounded-xl overflow-hidden shadow-xl impact-card">
+                    <div class="p-6">
+                                    <img style="height: 285px; width: 450px;" src="https://scontent.fhdd2-1.fna.fbcdn.net/v/t39.30808-6/495706948_1142236097921041_4031120196909894725_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHaJjCLiGG1nOK_AIHjsVUtJ_3Ij5uRZG0n_ciPm5FkbfR57IX1jJtdKh20jvm0XqJMJWL5FXB-O4i0l10y-y06&_nc_ohc=dIGw70QrBtcQ7kNvwGhmvoM&_nc_oc=Adkw9sgAbqRQPRpFdz2TLACQ-4Q7_DQJMiaDbeQI_qWkKXLpINw5OPDozdTJDkm2UBE&_nc_zt=23&_nc_ht=scontent.fhdd2-1.fna&_nc_gid=tXm-nWBnjkiYfrI6YtByTg&oh=00_AfQA-jJKsauWm72f8N4NR_ILOzouK1jgptLQTnXcnnb0OQ&oe=6886D75E">
+                                    <h3 class="text-2xl font-bold mb-3">🌱 5. Sustainable Livelihoods</h3>
+                                    <p class="text-gray-600 mb-3">"We support individuals with vocational training and resources to create long-term income opportunities and break the cycle of poverty."</p>
+                    </div>
+                    </div>
+                    </div>
+                    
+                    <!-- Impact Story 6 -->
+                    <div class="slider-item">
+                        <div class="bg-white text-gray-800 rounded-xl overflow-hidden shadow-xl impact-card">
+                        <div class="p-6">
+                                    <img style="height: 285px; width: 450px;" src="https://scontent.fhdd2-1.fna.fbcdn.net/v/t39.30808-6/486617486_1086587456819239_15612754921821141_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeE5CUPxm3ac4o4xOYPAAIm352COMCX4KFfnYI4wJfgoV2Q-_nd88VEuFKBjOKDbVjvANeXwI2aDkA6A5kRyPHPc&_nc_ohc=t6qO0kImUVAQ7kNvwEKqHCW&_nc_oc=AdkIwQn89dYt1I54w5oKyKkvztaHlEGwC8LU5c3O5Du3ta3d4B3We9WbELLIQGkTuoY&_nc_zt=23&_nc_ht=scontent.fhdd2-1.fna&_nc_gid=vq1PC_NiBSlAbapXtYvPbQ&oh=00_AfRqmKNkZAAdOhZbXFptQAALgo97iRn15-fmdLMLtGRQoA&oe=6886E3B3">
+                                    <h3 class="text-2xl font-bold mb-3">👐 6. Disaster Relief & Support</h3>
+                                    <p class="text-gray-600 mb-3">"In times of crisis, we respond swiftly—offering food, shelter, and emotional support to help affected families recover and rebuild."</p>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-nav prev">←</button>
+                <button class="slider-nav next">→</button>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-white text-teal-700 px-8 py-3 rounded-full font-medium text-lg hover:bg-teal-50 transition-all shadow-lg">Read More Impact Stories</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="work" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6">Our Work in Action</h2>
+            <p class="text-gray-600 text-center max-w-3xl mx-auto mb-12">See the impact of our programs through these moments captured in communities around the world.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Image 1 -->
+                <div class="overflow-hidden rounded-xl shadow-lg h-64 relative group">
+                    <img src="https://scontent.fhdd3-1.fna.fbcdn.net/v/t39.30808-6/486573638_1087381196739865_2892355321813908250_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHvHTrtvDrW50woluDMywxM6kUz7yLEgDnqRTPvIsSAOZyfR0taIaiLtyxjyYyrFuGAA3wUhm65O18WjRXVo1-t&_nc_ohc=R-R_XTMo06kQ7kNvwG4sxaM&_nc_oc=AdlXEWuBiHZchbeyM2d2DYZ0GHowON0Z4-3-HR40_2tB7M_ynTrKsDCXnSvLFrLi-dk&_nc_zt=23&_nc_ht=scontent.fhdd3-1.fna&_nc_gid=TckSnsWXXWxIPv-FmratcA&oh=00_AfTyScLu0-R7i9vZp7uKTbYICUsVe5W_b3SDFdIRMiV9iw&oe=6886BEDD" alt="Education Program" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold">Education Program</h3>
+                            <p>Classroom in rural Sindh laar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Image 2 -->
+                <div class="overflow-hidden rounded-xl shadow-lg h-64 relative group">
+                    <img src="https://scontent.fhdd3-1.fna.fbcdn.net/v/t39.30808-6/514259274_1179862307491753_7009924285741608805_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFcUtlMtmw2cE6-qpBpFMAKh0Ik9HSTkKaHQiT0dJOQptkv1o-7phwIQENW2Mmt3Yw6-G3ItpS93BUbCHVE7mgA&_nc_ohc=RqeQ2alGkQAQ7kNvwFTJZGB&_nc_oc=Adk8f17WWy1HhgDRx52KPnIGu3O5jT86TqAbzvFFcIJwHDB3HXPCuru8xxsLr_oxuso&_nc_zt=23&_nc_ht=scontent.fhdd3-1.fna&_nc_gid=zQAPMk2LpdWM5SdX8DGw7Q&oh=00_AfSHDn4nix7gxDUgZ6TCcfdkl4sQg1aJrenvLBjylA999g&oe=6887BEA4" alt="Clean Water Project" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold">Clean Water Project</h3>
+                            <p>New well in rural Sindh laar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Image 3 -->
+                <div class="overflow-hidden rounded-xl shadow-lg h-64 relative group">
+                    <img src="https://scontent.fhdd3-1.fna.fbcdn.net/v/t39.30808-6/502539452_1142236147921036_8909401354549707191_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHk6wEwnPXoRIMmYq1ELkOIQl-wWGD1djNCX7BYYPV2M3o2EFASD0xD43EZnNyGn-9i_a8tg3LXpiCBwfFlEauz&_nc_ohc=p2dmCL7DimIQ7kNvwG7XznO&_nc_oc=AdnRTgn0olzqbidjgywr9Samr374U2uGnL3VnzHb6xgTASnvjvJwnNKjhmZbwnTB1Ug&_nc_zt=23&_nc_ht=scontent.fhdd3-1.fna&_nc_gid=bvb-TO83LcuxC8Vt10KpGg&oh=00_AfR7jGzyYfwnJwThhySPKxRy1nladSJHjsv1g9EeJKFiig&oe=6887DEE9" alt="Sustainable Agriculture" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold">Sustainable Agriculture</h3>
+                            <p>Community garden in Sindh laar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Image 4 -->
+                <div class="overflow-hidden rounded-xl shadow-lg h-64 relative group">
+                    <img src="https://scontent.fhdd3-1.fna.fbcdn.net/v/t39.30808-6/486793801_1086754306802554_2999780488316296423_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFnoYX5JfwWk_2tyWAUuHPHhn-ytD9dYRWGf7K0P11hFUVrkt7OPf7nnXTsTYsvmN1Doz_ZR3J54DykyIT_PlS1&_nc_ohc=ezQNeipm-IAQ7kNvwE4Di-i&_nc_oc=Adnzu8puJ6XklIxY-oyybInVqOBQcyKN0jcXBpi_Uv2vwlerjErD_QGx-FBb2BeVZeA&_nc_zt=23&_nc_ht=scontent.fhdd3-1.fna&_nc_gid=gtDsERzqaYrCQCshYsy9YQ&oh=00_AfSkDWFpmljn9I8G6_jiE2afVLj40gUsnxvXK087g-eyQA&oe=6887C645" alt="Healthcare Access" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold">Healthcare Access</h3>
+                            <p>Mobile clinic in rural Sindh laar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Image 5 -->
+                <div class="overflow-hidden rounded-xl shadow-lg h-64 relative group">
+                    <img src="https://scontent.fhdd3-1.fna.fbcdn.net/v/t39.30808-6/486489550_1086563693488282_2715982348157666725_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeERtcsUsptFP6k24WPdMFQ_3APS8_NqyorcA9Lz82rKinhs7-a1SKIYdvtDOyANNOpDO5CHdgGtJ6JpKtZ2rVHx&_nc_ohc=Zp-wT-Cx4EQQ7kNvwEtjgei&_nc_oc=Adk1gpUIbbkT7kRfLWX-as4ZtBxaYG1GADKmRiZmeX0veoseSJr-awXJXyBIQxa2v34&_nc_zt=23&_nc_ht=scontent.fhdd3-1.fna&_nc_gid=EnsDJbc9nOqgqjg0RsdcUg&oh=00_AfTx7H9RHZ2aXzy1AlrFrozF2QVkDuQKWfD5vL2YxqTsNQ&oe=6886A2E3" alt="Women's Empowerment" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold">Women's Empowerment</h3>
+                            <p>Skills training workshop in Sindh laar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Image 6 -->
+                <div class="overflow-hidden rounded-xl shadow-lg h-64 relative group">
+                    <img src="https://scontent.fhdd3-1.fna.fbcdn.net/v/t39.30808-6/486553838_1086756890135629_4021731720871551070_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEBH8oNiqICV6Q5wSMSQmOYbFElpc_y0_xsUSWlz_LT_M_CsS2UIv84RgMcrhNKJEmF-fDL7HXkEr1gwyrQ8p6a&_nc_ohc=-0WzPkcNx2MQ7kNvwHEUEJ4&_nc_oc=Adk58EpEHULiHVfD-KeyEZImtJ5pBIoJWmVf4akgrxMlmgKMzJM1UNo4wstGxHbqYzo&_nc_zt=23&_nc_ht=scontent.fhdd3-1.fna&_nc_gid=nGSTYScldE2G7lNnjsC4LQ&oh=00_AfTEX0h2NpP0uF4-mbLW5WEAh5qGV7R4EERnK9X-0yehPg&oe=6887CEEF" alt="Housing Project" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold">Housing Project</h3>
+                            <p>Community-built homes in Sindh laar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/CTA Section -->
+    <section id="contributions" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Public Contributions</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto mb-10 text-lg">
+                Your support can make a real difference in the lives of people around the world. Together, we can build a more equitable and sustainable future.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-16">
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="bg-amber-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Donate</h3>
+                    <p class="text-gray-600 mb-4">Your financial support helps fund our programs and reach more communities in your need.</p>
+                    <button class="btn-primary text-white px-6 py-2 rounded-full font-medium">Donate Now</button>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="bg-teal-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Volunteer</h3>
+                    <p class="text-gray-600 mb-4">Join our team of dedicated volunteers making a difference on the ground.</p>
+                    <button class="btn-primary text-white px-6 py-2 rounded-full font-medium">Get Involved</button>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="bg-rose-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Spread the World</h3>
+                    <p class="text-gray-600 mb-4">Help raise awareness by sharing our mission with your friends, family, friends and relatives also.</p>
+                    <button class="btn-primary text-white px-6 py-2 rounded-full font-medium">Share Now</button>
+                </div>
+            </div>
+            
+            <div class="bg-white p-8 rounded-xl shadow-lg max-w-2xl mx-auto">
+                <h3 class="text-2xl font-bold mb-6">Stay Connected</h3>
+                <form>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-4">
+                        <input type="text" placeholder="Your Name" class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <input type="email" placeholder="Your Email" class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+                    <button type="submit" class="w-full btn-primary text-white px-6 py-3 rounded-lg font-medium">Subscribe to Our Newsletter</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">LH<span class="text-amber-500">DP</span></h3>
+                    <p class="text-gray-400">Empowering communities and transforming lives through sustainable solutions and compassionate action.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-[#2A9D8F] transition-colors">Home</a></li>
+                        <li><a href="#mission" class="text-gray-400 hover:text-[#2A9D8F] transition-colors">Our Mission</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-[#2A9D8F] transition-colors">About Us</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-[#2A9D8F] transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Get Involved</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-[#2A9D8F] transition-colors">Donate</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-[#2A9D8F] transition-colors">Volunteer</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-[#2A9D8F] transition-colors">Partnerships</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-[#2A9D8F] transition-colors">Fundraise</a></li>
+                    </ul>
+                </div>
+                <div class="flex flex-col space-y-3 text-white p-4 w-80">
+  <div class="flex items-center space-x-2">
+    <i class='bx bx-home hover:text-[#2A9D8F]' style="margin-top: -98px; cursor: pointer;" ></i>
+    <span>
+      Laar Humanitarian and Development Programme (LHDP)  Near Ahmed CNG Station Main Golarchi Road,Badin,Sindh, Pakistan., Badin, Pakistan, 72200
+    </span>
+  </div>
+  <div class="flex items-center space-x-2">
+    <i class='bx bx-envelope hover:text-[#2A9D8F]' style="margin-top: -20px; cursor: pointer;"></i>
+    <span>sanam.abassi@lhdp-pakistan.org</span>
+  </div>
+  <div class="flex items-center space-x-2">
+    <i class='bx bx-phone-call hover:text-[#2A9D8F]' style="cursor: pointer;"></i>
+    <span>0333 2571222</span>
+  </div>
+</div>
+
+            </div>
+            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2023 LHDP. All rights reserved.</p>
+                <div class="flex space-x-4">
+                    <a href="https://www.facebook.com/LHDPMedia" class="text-gray-400 hover:text-[#2A9D8F] transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-[#2A9D8F] transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723 10.054 10.054 0 01-3.127 1.195 4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-[#2A9D8F] transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-[#2A9D8F] transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+            
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            
+            function handleScroll() {
+                if (window.scrollY > 10) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+            }
+            
+            // Apply initial state
+            handleScroll();
+            
+            // Add scroll event listener
+            window.addEventListener('scroll', handleScroll);
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+
+            // Counter animation
+            function animateCounters() {
+                const counters = document.querySelectorAll('.counter');
+                
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const suffix = counter.getAttribute('data-suffix') || '';
+                    let current = 0;
+                    const increment = Math.ceil(target / 100);
+                    const useK = target >= 1000;
+                    
+                    const updateCounter = () => {
+                        current += increment;
+                        
+                        if (current < target) {
+                            if (useK) {
+                                counter.textContent = Math.floor(current / 1000) + 'K' + suffix;
+                            } else {
+                                counter.textContent = current + suffix;
+                            }
+                            setTimeout(updateCounter, 20);
+                        } else {
+                            if (useK) {
+                                counter.textContent = (target / 1000) + 'K' + suffix;
+                            } else {
+                                counter.textContent = target + suffix;
+                            }
+                        }
+                    };
+                    
+                    updateCounter();
+                });
+            }
+            
+            // Use Intersection Observer for counter animation
+            const statsContainer = document.getElementById('stats-container');
+            if (statsContainer) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            animateCounters();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                observer.observe(statsContainer);
+            }
+
+            // Slider functionality
+            const slider = document.querySelector('.slider');
+            const prevBtn = document.querySelector('.slider-nav.prev');
+            const nextBtn = document.querySelector('.slider-nav.next');
+            let currentIndex = 0;
+            const items = document.querySelectorAll('.slider-item');
+            const totalItems = items.length;
+
+            function updateSlider() {
+                const isLargeScreen = window.innerWidth >= 1024;
+                const itemsPerSlide = isLargeScreen ? 2 : 1;
+                const maxIndex = Math.ceil(totalItems / itemsPerSlide) - 1;
+                
+                if (currentIndex > maxIndex) {
+                    currentIndex = maxIndex;
+                } else if (currentIndex < 0) {
+                    currentIndex = 0;
+                }
+
+                const translateX = isLargeScreen 
+                    ? -(currentIndex * 50)
+                    : -(currentIndex * 100);
+                
+                slider.style.transform = `translateX(${translateX}%)`;
+            }
+
+            prevBtn.addEventListener('click', () => {
+                currentIndex--;
+                updateSlider();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                currentIndex++;
+                updateSlider();
+            });
+
+            window.addEventListener('resize', updateSlider);
+            updateSlider();
+        });
+    </script>
+</body>
+</html>
